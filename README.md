@@ -6,7 +6,7 @@ A Claude Code skill that reproduces an Obsidian second-brain vault + numbered wo
 
 As a plugin (recommended):
 ```
-/plugin marketplace add mdminhaj-2106/vault-scaffold
+/plugin marketplace add maxxhaj/vault-scaffold
 /plugin install vault-scaffold@vault-scaffold
 ```
 Or manually: copy `skills/vault-scaffold/` into `~/.claude/skills/`.
