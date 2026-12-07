@@ -1,0 +1,24 @@
+{
+  "name": "vault-scaffold",
+  "owner": {
+    "name": "mdminhaj-2106"
+  },
+  "plugins": [
+    {
+      "name": "vault-scaffold",
+      "source": "./",
+      "description": "Scaffold an Obsidian second-brain vault and numbered workspace tree, customised to you via interview. Structure only.",
+      "version": "0.1.0",
+      "license": "MIT",
+      "keywords": [
+        "obsidian",
+        "second-brain",
+        "scaffold",
+        "vault"
+      ]
+    }
+  ],
+  "metadata": {
+    "description": "Scaffold an Obsidian second-brain vault and workspace layout, customised to you."
+  }
+}

@@ -1,0 +1,287 @@
+/* ==========================================================================
+   Scaffold Dark — dark glassmorphism / editorial, single warm accent, Fraunces serif for ALL normal text
+   (body + UI + headings — unified on one typeface per direct request,
+   not split serif-headings/sans-body like the original pass), JetBrains
+   Mono code. No emoji anywhere — Obsidian's native Callouts already
+   render Lucide SVG icons out of the box, so that rule costs nothing
+   here (Trilium needed a mask-image workaround; this app doesn't).
+
+   Glass/blur is used deliberately SPARINGLY: only on surfaces that appear
+   ONCE at a time (sidebar, modals, hover-editor popovers, the status bar) —
+   never on anything that repeats per-item (headings, callouts, list rows,
+   code blocks). That's the lesson from the Trilium pass, where blur on
+   every card/code-block in high multiplicity was the actual cause of a
+   real, reported slowdown. Flat translucent panels there instead.
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* @settings
+
+name: Scaffold Dark
+id: scaffold-dark
+settings:
+    -
+        id: scaffold-glass
+        title: Glass blur on sidebar / modals / hover previews
+        description: Turn off if things ever feel sluggish — everything else in this theme stays the same either way.
+        type: class-toggle
+        default: true
+    -
+        id: scaffold-gold
+        title: Accent color
+        type: variable-color
+        format: hex
+        default: '#d7a55d'
+*/
+
+body {
+  --v-bg: #0a0a0b;
+  --v-bg-raised: rgba(255, 255, 255, 0.05);
+  --v-bg-elevated: rgba(255, 255, 255, 0.08);
+  --v-glass-border: rgba(255, 255, 255, 0.1);
+  --v-text: #f2f0ea;
+  --v-text-muted: #a8a196;
+  --v-text-faint: #6f6a62;
+
+  --v-gold: var(--scaffold-gold, #d7a55d);
+  --v-gold-soft: rgba(215, 165, 93, 0.14);
+  --v-gold-border: rgba(215, 165, 93, 0.4);
+
+  /* map onto Obsidian's own theme variables so core UI (not just note
+     content) follows the same palette — sidebar, status bar, titlebar */
+  --background-primary: var(--v-bg);
+  --background-primary-alt: #0d0d0e;
+  --background-secondary: #101012;
+  --background-secondary-alt: #0d0d0e;
+  --background-modifier-border: var(--v-glass-border);
+  --background-modifier-hover: rgba(255, 255, 255, 0.045);
+  --background-modifier-active-hover: var(--v-gold-soft);
+  --text-normal: var(--v-text);
+  --text-muted: var(--v-text-muted);
+  --text-faint: var(--v-text-faint);
+  --text-accent: var(--v-gold);
+  --text-accent-hover: var(--v-gold);
+  --text-selection: rgba(215, 165, 93, 0.28);
+  --interactive-accent: var(--v-gold);
+  --interactive-accent-hover: var(--v-gold);
+  --interactive-normal: var(--v-bg-elevated);
+  --interactive-hover: rgba(255, 255, 255, 0.07);
+
+  --font-text-theme: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-interface-theme: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-monospace-theme: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+}
+
+.app-container, body {
+  background-color: var(--v-bg) !important;
+  background-image:
+    radial-gradient(ellipse 900px 500px at 15% -10%, rgba(215,165,93,0.05), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 100% 0%, rgba(255,255,255,0.03), transparent 55%);
+  background-attachment: fixed;
+}
+
+/* ---- headings — real hierarchy, not a rainbow shimmer. size + color do
+   the distinguishing, same as the Trilium pass. Reading view + live
+   preview both covered. Fraunces everywhere per direct request — unified
+   with body/UI text now instead of pairing with a separate sans. ---- */
+.markdown-rendered h1, .markdown-preview-view h1,
+.cm-header-1, .HyperMD-header-1,
+h1, .modal-title {
+  font-family: "Fraunces", Georgia, "Times New Roman", serif !important;
+  font-weight: 500 !important;
+  letter-spacing: -0.01em;
+  color: var(--v-text) !important;
+  font-size: 2rem !important;
+  line-height: 1.2;
+}
+.markdown-rendered h2, .markdown-preview-view h2, .cm-header-2, .HyperMD-header-2, h2 {
+  font-family: "Fraunces", Georgia, serif !important;
+  font-weight: 500 !important;
+  color: var(--v-text) !important;
+  font-size: 1.45rem !important;
+  border-bottom: 1px solid var(--v-glass-border);
+  padding-bottom: 0.3em;
+}
+.markdown-rendered h3, .markdown-preview-view h3, .cm-header-3, .HyperMD-header-3, h3 {
+  font-family: "Fraunces", Georgia, serif !important;
+  font-weight: 500 !important;
+  color: var(--v-gold) !important;
+  font-size: 1.15rem !important;
+}
+.markdown-rendered h4, .markdown-preview-view h4, .cm-header-4, .HyperMD-header-4, h4,
+.markdown-rendered h5, .markdown-preview-view h5, .cm-header-5, .HyperMD-header-5, h5,
+.markdown-rendered h6, .markdown-preview-view h6, .cm-header-6, .HyperMD-header-6, h6 {
+  font-family: "Fraunces", Georgia, serif !important;
+  font-weight: 700 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--v-text-muted) !important;
+  font-size: 0.8rem !important;
+}
+
+/* ---- bold / italic — color as a second channel, no infinite keyframe
+   shimmer (those never stop repainting, real cost in a dense vault). ---- */
+.markdown-rendered strong, .cm-strong { color: var(--v-gold) !important; font-weight: 650; }
+.markdown-rendered em, .cm-em { color: var(--v-text-muted) !important; font-style: italic; }
+
+a.internal-link, a.external-link, .cm-link, .cm-hmd-internal-link {
+  color: var(--v-gold) !important;
+  text-decoration: none !important;
+  border-bottom: 1px solid var(--v-gold-border);
+}
+a.internal-link:hover, a.external-link:hover { border-bottom-color: var(--v-gold); }
+a.internal-link.is-unresolved { color: var(--v-text-faint) !important; border-bottom-style: dashed; }
+
+/* ---- callouts — Obsidian already renders Lucide SVG icons per type out
+   of the box (--callout-color drives border + icon + wash together). We
+   only flatten the background from a colored wash to one neutral surface,
+   same "mature" call as the Trilium admonition v6 pass — left bar + icon
+   carry the type signal, card itself stays calm. Icon and per-type color
+   are untouched (Obsidian's own defaults), so no emoji, nothing hardcoded. ---- */
+.callout {
+  background-color: var(--v-bg-raised) !important;
+  border: 1px solid var(--v-glass-border) !important;
+  border-left: 3px solid rgb(var(--callout-color)) !important;
+  border-radius: 10px !important;
+  padding: 1em 1.2em !important;
+}
+.callout-title { font-weight: 650; }
+.callout-content { color: var(--v-text-muted); }
+
+/* ---- code ---- */
+code, pre, .cm-inline-code, .HyperMD-codeblock {
+  font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace !important;
+}
+.cm-inline-code, code:not(pre code) {
+  background-color: var(--v-bg-elevated) !important;
+  color: var(--v-gold) !important;
+  border-radius: 5px;
+  border: 1px solid var(--v-glass-border);
+}
+pre, .markdown-rendered pre {
+  background-color: var(--v-bg-raised) !important;
+  border: 1px solid var(--v-glass-border) !important;
+  border-radius: 10px !important;
+}
+
+/* ---- tables ---- */
+table { border-collapse: collapse; }
+.markdown-rendered table th {
+  background-color: var(--v-bg-elevated) !important;
+  color: var(--v-text) !important;
+  font-family: "Fraunces", serif !important;
+  font-weight: 600;
+}
+.markdown-rendered table td { border-color: var(--v-glass-border) !important; color: var(--v-text-muted); }
+.markdown-rendered table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+
+/* ---- tags ---- */
+.tag, a.tag {
+  background-color: var(--v-bg-elevated) !important;
+  color: var(--v-gold) !important;
+  border: 1px solid var(--v-glass-border) !important;
+  border-radius: 999px !important;
+}
+
+/* ---- scrollbar / selection ---- */
+::selection { background: rgba(215, 165, 93, 0.28); }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.14); border-radius: 8px; border: 2px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-thumb:hover { background: rgba(215,165,93,0.45); background-clip: content-box; }
+
+/* ---- glass — sidebar, modals, hover-editor popovers, status bar ONLY.
+   These each appear at most a handful of times on screen at once, so the
+   blur cost is real but bounded — nothing like the Trilium card-grid case. ---- */
+body:not(.scaffold-glass-off) .workspace-split.mod-left-split .workspace-tab-container,
+body:not(.scaffold-glass-off) .workspace-split.mod-right-split .workspace-tab-container {
+  background-color: rgba(13, 13, 14, 0.75) !important;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+body:not(.scaffold-glass-off) .modal-bg { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+body:not(.scaffold-glass-off) .modal {
+  background-color: rgba(16, 16, 18, 0.88) !important;
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--v-glass-border) !important;
+  border-radius: 14px !important;
+}
+body:not(.scaffold-glass-off) .hover-editor, body:not(.scaffold-glass-off) .popover.hover-editor {
+  background-color: rgba(16, 16, 18, 0.88) !important;
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border: 1px solid var(--v-gold-border) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+}
+.status-bar {
+  background-color: rgba(13, 13, 14, 0.7) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--v-glass-border) !important;
+}
+
+/* ---- html-embed / artifact-embed iframes — treat as a clean glass card ---- */
+.html-embed-container, .artifact-embed-container {
+  border: 1px solid var(--v-glass-border) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+  background-color: var(--v-bg-raised) !important;
+}
+
+/* ---- buttons ---- */
+button, .clickable-icon {
+  border-radius: 8px !important;
+}
+.mod-cta {
+  background-color: var(--v-gold) !important;
+  color: #14100a !important;
+  font-weight: 600;
+}
+.mod-cta:hover { filter: brightness(1.08); }
+
+/* ---- sidebar tree ---- */
+.nav-file-title, .nav-folder-title { border-radius: 6px; }
+.nav-file-title:hover, .nav-folder-title:hover { background-color: rgba(255,255,255,0.05) !important; }
+.nav-file-title.is-active, .nav-file-title.has-focus {
+  background-color: var(--v-gold-soft) !important;
+  box-shadow: inset 2px 0 0 var(--v-gold);
+}
+
+/* ---- full-width content — override Obsidian's "readable line length"
+   centering/max-width so notes fill the whole pane, reading view + live
+   preview + source mode + popovers, per direct request. A small side
+   gutter is kept (not 0) so text doesn't touch the window edge.
+
+   Desktop-only (body:not(.is-mobile)) on purpose, for two reasons:
+   1) a real bug — the earlier version paired `width: 100% !important`
+      with 32px of !important padding under content-box sizing, which
+      overflows the box by 64px. Invisible on a wide desktop pane, but
+      on a narrow phone screen that overflow cascades into the whole
+      mobile layout collapsing (nav/toolbar rows forced vertical) —
+      exactly what broke.
+   2) even fixed, "full width" is a desktop concept: it exists to
+      reclaim margin Obsidian centers away on a wide pane. A phone
+      screen has no such margin to reclaim, so mobile keeps its own
+      default (already effectively full-width, properly laid out). ---- */
+body:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-content,
+body:not(.is-mobile) .markdown-source-view.mod-cm6 .cm-sizer,
+body:not(.is-mobile) .markdown-preview-view .markdown-preview-sizer,
+body:not(.is-mobile) .markdown-rendered.node-insert-event,
+body:not(.is-mobile) .markdown-source-view .cm-contentContainer,
+body:not(.is-mobile) .hover-editor .markdown-preview-sizer,
+body:not(.is-mobile) .hover-editor .cm-sizer {
+  max-width: unset !important;
+  box-sizing: border-box !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+}
+body:not(.is-mobile) .workspace-leaf-content[data-type="markdown"] .view-content {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}

@@ -1,0 +1,102 @@
+{
+  "owner": "Your Name",
+  "vault": "my-vault",
+  "accent": "#d7a55d",
+  "modules": {
+    "obsidian_config": true,
+    "theme": true,
+    "excalidraw": true,
+    "privacy": true
+  },
+  "zones": {
+    "00_CODE": [
+      "01_school",
+      "02_deep-dive",
+      "03_side-projects"
+    ],
+    "10_BUILDS": [
+      "11_live"
+    ],
+    "20_LIBRARY": [
+      "21_school/term1",
+      "23_freelance/client_1"
+    ],
+    "30_LEARNING": [
+      "31_courses",
+      "32_research",
+      "33_academic",
+      "34_sandbox"
+    ],
+    "40_BRAND": [
+      "41_identity",
+      "42_assets",
+      "43_templates"
+    ],
+    "50_PROJECTS": [
+      "11_personal",
+      "12_collab"
+    ]
+  },
+  "subjects": [
+    "Computer_Science",
+    "Machine Learning",
+    "Web Development"
+  ],
+  "domains": [
+    {
+      "name": "Practice",
+      "kind": "drill",
+      "blurb": "Repetition-based skill building. One Command = one rep, logged with time, difficulty and a redo date."
+    },
+    {
+      "name": "Fundamentals",
+      "kind": "drill",
+      "blurb": "Core theory you keep revisiting, one drill per concept."
+    },
+    {
+      "name": "Deep-Dive",
+      "kind": "drill",
+      "blurb": "A long-arc mastery track for one subject, broken into units."
+    },
+    {
+      "name": "Research",
+      "kind": "research",
+      "blurb": "Papers and sources you are reading, with a Papers.base dashboard."
+    },
+    {
+      "name": "Health",
+      "kind": "tracker",
+      "blurb": "Workouts, sleep, weigh-ins, daily log."
+    },
+    {
+      "name": "Events",
+      "kind": "project",
+      "blurb": "Competitions, hackathons, deadlines: one note each plus a devlog."
+    },
+    {
+      "name": "Income",
+      "kind": "project",
+      "blurb": "Freelance / income pipeline: proposals, portfolio, progress log."
+    },
+    {
+      "name": "Experiments",
+      "kind": "project",
+      "blurb": "Side experiments with a comparison log."
+    },
+    {
+      "name": "Creative",
+      "kind": "project",
+      "blurb": "Games, art, 3D, music: projects and devlog."
+    },
+    {
+      "name": "Leisure",
+      "kind": "plain",
+      "blurb": "Games, shows, picks. Rest is part of the system."
+    },
+    {
+      "name": "Journal",
+      "kind": "journal",
+      "blurb": "Private journal and check-ins. Never shared."
+    }
+  ]
+}
